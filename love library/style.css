@@ -1,0 +1,90 @@
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+:root{--night:#1a1440;--deep:#05040f;--paper:#fff8ee;--ink:#33272a;--rose:#e8899a;--gold:#f2cd7c}
+body{font-family:Nunito,sans-serif;color:var(--paper);background:radial-gradient(circle at 50% 0,#271c63,#0e0a2c 45%,var(--deep)) fixed;min-height:100vh;text-align:center;overflow-x:hidden}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+main{max-width:900px;margin:auto;padding:56px clamp(10px,3vw,18px) 170px}
+h1{font:400 clamp(2rem,7vw,3.6rem)/1.15 Gloock,serif;margin-bottom:14px}
+h2{font:400 1.7rem Gloock,serif;margin-bottom:8px}
+section{margin-top:70px}
+.gallery{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(14px,3.3vw,30px) clamp(6px,2vw,18px);margin-top:clamp(18px,4vw,34px)}
+.polaroid{background:var(--paper);color:var(--ink);padding:clamp(3px,1vw,9px) clamp(3px,1vw,9px) clamp(4px,1.3vw,12px);position:relative;box-shadow:0 12px 24px #0006;rotate:-3deg;transition:rotate .3s,translate .3s,box-shadow .35s}
+.polaroid:nth-child(even){rotate:3deg;translate:0 clamp(4px,1.3vw,12px)}
+.polaroid:hover{rotate:0deg;translate:0 -4px}
+.polaroid::before{content:"";position:absolute;top:clamp(-9px,-1vw,-4px);left:32%;width:36%;height:clamp(8px,2vw,19px);background:#f2cd7caa;rotate:-4deg;z-index:1}
+.polaroid.picked::after{content:"✿";position:absolute;right:clamp(-8px,-1vw,-3px);bottom:clamp(-8px,-1vw,-3px);width:clamp(14px,3vw,28px);height:clamp(14px,3vw,28px);border-radius:50%;background:var(--rose);color:#fff;font-size:clamp(8px,1.8vw,16px);line-height:clamp(14px,3vw,28px)}
+.frame{display:block;aspect-ratio:1;background:linear-gradient(140deg,#8fb7ab,#e8b4b8);overflow:hidden}
+.frame img{width:100%;height:100%;object-position:center;object-fit:cover;display:block}
+.caption{display:block;font:clamp(.52rem,1.7vw,1.15rem) "Gochi Hand",cursive;margin-top:clamp(3px,.8vw,8px);white-space:nowrap}
+.envelopes{display:grid;grid-template-columns:repeat(2,minmax(0,320px));justify-content:center;gap:34px;margin-top:40px}
+#overlay{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:20px;background:#05040f99;backdrop-filter:blur(6px)}
+#card{position:relative;width:min(440px,100%);max-height:85dvh;display:flex;flex-direction:column;background:var(--paper);color:var(--ink);border-radius:6px 22px;box-shadow:0 30px 60px #0008}
+#content{overflow-y:auto;padding:46px 28px 30px;line-height:1.8}
+#content h3{font:400 1.5rem Gloock,serif;margin-bottom:14px}
+#content .letter{text-align:left}
+#content .letter p{margin-bottom:16px}
+#content .note{font:1.5rem/1.4 "Gochi Hand",cursive}
+#content .bloom{width:150px;height:210px;animation:grow .8s .25s both;transform-origin:bottom}
+#close{position:absolute;right:10px;top:6px;font-size:1.7rem;z-index:2}
+.bouquet svg{width:100%;max-height:48dvh}
+.bouquet .stalk{animation:grow .4s both;transform-origin:130px 230px}
+@keyframes grow{from{opacity:0;scale:.2}}
+#basket{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:10;width:76px;padding:6px;border-radius:18px;background:#0a0820dd;border:1px solid #fff3}
+.mini svg{width:100%;height:70px;display:block}
+#player{position:fixed;left:0;top:0;z-index:15;width:60px;height:60px;touch-action:none}
+#player.snap{transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
+#disc{width:60px;height:60px;border-radius:50%;touch-action:none;background:repeating-radial-gradient(#181818 0 3px,#333 4px 5px);box-shadow:0 8px 20px #0008;animation:spin 4s linear infinite paused;user-select:none}
+#disc span{display:block;width:22px;height:22px;margin:auto;border-radius:50%;background:conic-gradient(var(--rose),var(--gold),var(--rose));border:7px double var(--paper)}
+.playing #disc{animation-play-state:running}
+@keyframes spin{to{rotate:360deg}}
+#panel{position:absolute;top:0;left:70px;width:190px;padding:14px;border-radius:16px;background:var(--paper);color:var(--ink);display:grid;gap:10px;animation:grow .25s;box-shadow:0 10px 30px #0007}
+#player.right #panel{left:auto;right:70px}
+#play{background:var(--night);color:var(--paper);border-radius:20px;padding:6px}
+#volume{width:100%;accent-color:#d4718a}
+.envelope.secret{grid-column:1/-1;filter:hue-rotate(-35deg) saturate(.85)}
+.envelope.nope{animation:nope .4s}
+@keyframes nope{25%{translate:-8px 0}75%{translate:8px 0}}
+@media(max-width:700px){.envelopes{grid-template-columns:minmax(0,320px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+html{overflow-y:scroll}
+#content{overscroll-behavior:contain;min-height:0}
+#content .remain{display:block;font:1.2rem "Gochi Hand",cursive;color:#a95568;margin-bottom:6px}
+.envelope{position:relative;width:100%;max-width:340px;justify-self:center;aspect-ratio:8/5;isolation:isolate;z-index:1;text-align:left;transition:z-index 0s .4s}
+.envelope.open{z-index:6;transition:z-index 0s}
+.envelope span{position:absolute}
+.back,.pocket{inset:0;border-radius:10px}
+.back{background:linear-gradient(#b65f74,#a95568);box-shadow:0 12px 24px #0005;transition:box-shadow .35s}
+.back::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(#d27d91,#b4627a);clip-path:polygon(0 0,100% 0,50% 28%);transform-origin:top;transition:opacity .35s,transform .35s cubic-bezier(.2,.8,.3,1)}
+.sheet{inset:12px 14px 14px;border-radius:6px;background:var(--paper);z-index:1;overflow:hidden;padding:18px 16px 12px;transition:translate .35s cubic-bezier(.2,.8,.3,1)}
+.sheet b{display:block;font:1.35rem/1.2 "Gochi Hand",cursive;color:#a95568;margin-bottom:5px}
+.sheet i{display:block;font:normal .8rem/1.55 Nunito,sans-serif;color:#7a6a6d}
+.envelope.open .sheet{translate:0 -48%}
+.envelope.out .sheet{opacity:0}
+.envelope.locked .sheet{filter:blur(2.5px)}
+.pocket{background:linear-gradient(#e8899a,#d4718a);clip-path:polygon(0 34%,50% 56%,100% 34%,100% 100%,0 100%);z-index:2;transition:clip-path .35s}
+.seal{left:calc(50% - 18px);top:calc(56% - 18px);width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#8e2f45;color:var(--gold);z-index:4;box-shadow:0 4px 10px #0004;transition:opacity .15s,top .35s}
+.envelope.open .seal{opacity:0}
+.envelope .title{left:16px;right:16px;bottom:12px;z-index:4;color:var(--ink);font:400 1.05rem/1.25 Gloock,serif}
+.envelope .title small{display:block;margin-bottom:3px;font:600 .62rem Nunito,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#7d2c40}
+@media(hover:hover){
+.envelope:hover .back::after{opacity:0;transform:scaleY(.3)}
+}
+.envelope:focus-visible .back::after,.envelope.open .back::after{opacity:0;transform:scaleY(.3)}
+#content .letter .tag{display:block;font:600 .68rem Nunito,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#b98756;margin-bottom:10px}
+#content .letter h3{font:400 1.7rem/1.25 Gloock,serif;padding-bottom:16px;margin-bottom:20px;border-bottom:1px solid #33272a1f}
+#content .letter p{font-size:.92rem;line-height:1.85}
+.lock input{width:100%;margin:12px 0 4px;padding:10px 14px;border:1px solid #d4718a88;border-radius:12px;font:inherit;background:#fff;color:var(--ink);text-align:center}
+.lock button{background:var(--night);color:var(--paper);border-radius:20px;padding:8px 28px}
+.lock small{display:block;min-height:1.8em;margin-top:8px;color:#a95568}
+.lock .shake{animation:nope .4s}
+h2 .who{color:var(--rose)}
+#space{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+body::before{content:"";position:fixed;inset:-20%;z-index:-2;pointer-events:none;background:radial-gradient(40% 35% at 20% 25%,#5b2a8666,transparent 70%),radial-gradient(35% 40% at 82% 28%,#c2477a3d,transparent 70%),radial-gradient(45% 40% at 60% 82%,#2a4b9c55,transparent 70%),radial-gradient(30% 30% at 10% 85%,#7a3aa044,transparent 70%);animation:drift 70s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(5%,4%) rotate(10deg) scale(1.12)}}
+@media(hover:hover){
+.polaroid:hover{box-shadow:0 12px 24px #0006,0 0 24px 4px #f2cd7c66,0 0 48px 10px #e8899a33}
+.envelope:hover .back{box-shadow:0 12px 24px #0005,0 0 24px 5px #e8899a77,0 0 50px 12px #c2477a33}
+}
+.polaroid:focus-visible{box-shadow:0 12px 24px #0006,0 0 24px 4px #f2cd7c66}
+.envelope:focus-visible .back{box-shadow:0 12px 24px #0005,0 0 24px 5px #e8899a77}
