@@ -199,7 +199,19 @@ disc.onpointermove = e => {
   place();
 };
 disc.onpointerup = disc.onpointercancel = () => { drag = null; snap(); };
-const toggle = () => song.paused ? song.play().catch(() => {}) : song.pause();
+const stopWaiting = () => unlock.forEach(t => removeEventListener(t, startSong, true));
+const sync = () => {
+  const on = !song.paused && !song.muted;
+  player.classList.toggle("playing", on);
+  $("#play").textContent = song.error ? "file lagu tidak ditemukan" : on ? "pause" : "play";
+};
+const toggle = () => {
+  if (song.paused || song.muted) {
+    song.muted = false;
+    song.play().catch(() => {});
+    stopWaiting();
+  } else song.pause();
+};
 disc.onclick = () => {
   if (moved) { moved = false; return; }
   panel.hidden = !panel.hidden;
@@ -207,10 +219,8 @@ disc.onclick = () => {
 $("#play").onclick = toggle;
 volume.oninput = () => song.volume = volume.value;
 song.volume = volume.value;
-song.onplay = song.onpause = () => {
-  player.classList.toggle("playing", !song.paused);
-  $("#play").textContent = song.paused ? "play" : "pause";
-};
+song.onplay = song.onpause = song.onvolumechange = sync;
+song.onerror = () => $("#play").textContent = "file lagu tidak ditemukan";
 addEventListener("resize", snap);
 snap();
 
@@ -296,10 +306,12 @@ addEventListener("resize", () => {
 });
 
 const unlock = ["pointerup", "touchend", "keydown", "click"];
-const stopWaiting = () => unlock.forEach(t => removeEventListener(t, startSong, true));
+const fail = err => err && err.name !== "NotAllowedError" && err.name !== "AbortError" && ($("#play").textContent = "gagal: " + err.name);
 const startSong = e => {
-  if (e.target.closest && e.target.closest("#player")) return stopWaiting();
-  song.play().then(stopWaiting).catch(() => {});
+  if (e.target.closest && e.target.closest("#play")) return;
+  song.muted = false;
+  song.play().then(stopWaiting).catch(fail);
 };
 unlock.forEach(t => addEventListener(t, startSong, true));
-song.play().then(stopWaiting).catch(() => {});
+song.muted = true;
+song.play().catch(() => {});
